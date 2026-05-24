@@ -1,0 +1,24 @@
+data:
+  batch_size: 64
+  img_height: 50
+  img_width: 200
+
+train:
+  epochs: 25
+  patience: 8             # best was ep8 in both v3 and v4; don't run far past that
+  lr: 0.0005             # v3=0.001 (overfit from ep8), v4=0.0003 (learned slower, val plateau 1.27 vs 1.11)
+                          # v4's early val losses show it never matched v3's convergence speed
+                          # 0.0005 should reach v3's basin without the sharp overfit after ep8
+  optimizer: adamw
+  scheduler: cosine
+  weight_decay: 0.001    # v3=0.0001 (gap 1.39), v4=0.01 (gap halved to 0.84 but -4% char acc)
+                          # 0.001 is proportional — same relative step used for bilstm
+  run_name: resnet18_multihead
+
+network:
+  encoder: resnet18
+  decoder: multihead
+  pretrained: false
+  max_len: 8
+
+sample_output: true

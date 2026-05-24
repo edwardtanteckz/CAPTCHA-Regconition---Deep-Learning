@@ -1,0 +1,12 @@
+data/raw/
+__pycache__/
+.env
+.venv/
+.cache/
+logs/
+experiments/
+*.pt
+*.out
+*.err
+*.log
+wandb/

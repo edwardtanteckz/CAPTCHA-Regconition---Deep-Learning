@@ -1,0 +1,26 @@
+data:
+  batch_size: 128
+  img_height: 50
+  img_width: 200
+
+train:
+  epochs: 30
+  patience: 10
+  lr: 0.0002             # v3=0.0003 (best ep13, gap 0.92), v4=0.0001 (learned too slowly, never reached v3's basin)
+                          # v4 first 5 val losses were 4.29->3.10->2.31->1.95->1.73 vs v3's 3.52->2.15->1.57->1.36->1.21
+                          # v4 LR was so low the cosine schedule decayed it to uselessness before convergence
+                          # 0.0002 keeps convergence speed close to v3 while still being more conservative
+  optimizer: adamw
+  scheduler: cosine
+  weight_decay: 0.001    # v3=0.0001 (gap 0.92), v4=0.005 (halved gap to 0.76 but -9% char acc)
+                          # 0.001 is a proportional step that reduces overfitting without crushing accuracy
+  run_name: resnet18_bilstm_pretrained
+
+network:
+  encoder: resnet18
+  decoder: bilstm
+  pretrained: true
+  dropout: 0.4            # v3=0.3 (severe overfit), v4=0.5 (over-regularised)
+                          # 0.4 is a measured step — same as resnet18_bilstm which has similar capacity
+
+sample_output: true

@@ -1,0 +1,21 @@
+data:
+  batch_size: 64
+  img_height: 50
+  img_width: 200
+
+train:
+  epochs: 60
+  patience: 8
+  lr: 0.001
+  optimizer: adamw
+  scheduler: cosine
+  weight_decay: 0.0003   # v3=0.0001 (mild overfit), v4=0.0005 (over-regularised): split the difference
+  run_name: custom_cnn_bilstm
+
+network:
+  encoder: custom_cnn
+  decoder: bilstm
+  pretrained: false
+  dropout: 0.35           # v3=0.3 (gap 0.39), v4=0.4 (slightly too strong): split the difference
+
+sample_output: false

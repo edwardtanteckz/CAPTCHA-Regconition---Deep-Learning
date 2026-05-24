@@ -1,0 +1,21 @@
+data:
+  batch_size: 64
+  img_height: 50
+  img_width: 200
+
+train:
+  epochs: 50              # raised from 30 to match bilstm; early stopping via patience prevents overrun
+  patience: 12            # raised from 8 to match bilstm, giving cosine schedule more room
+  lr: 0.001               # raised from 0.0001; 0.0001 was too conservative for a from-scratch CNN
+  optimizer: adamw        # adamw handles weight_decay correctly; plain adam ignores it
+  scheduler: cosine
+  weight_decay: 0.0001   # light L2 regularisation; 0.0 offered no regularisation
+  run_name: custom_cnn_multihead
+
+network:
+  encoder: custom_cnn
+  decoder: multihead
+  pretrained: false
+  max_len: 8
+
+sample_output: false

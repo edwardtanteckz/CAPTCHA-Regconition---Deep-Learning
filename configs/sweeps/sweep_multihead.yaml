@@ -1,0 +1,29 @@
+name: sweep-multihead
+program: scripts/sweep.py
+method: bayes
+metric:
+  name: val_loss
+  goal: minimize
+early_terminate:
+  type: hyperband
+  min_iter: 3
+parameters:
+  train.lr:
+    distribution: log_uniform_values
+    min: 0.0001
+    max: 0.01
+  train.weight_decay:
+    distribution: log_uniform_values
+    min: 0.00001
+    max: 0.01
+  data.batch_size:
+    values: [64, 128, 256]
+  # Optional — comment out either block to fix that knob at the YAML default
+  train.optimizer:
+    values: [adam, adamw]
+  train.scheduler:
+    values: [cosine, step]
+  train.step_size:
+    values: [3, 5, 7]
+  train.gamma:
+    values: [0.1, 0.5, 0.8]
